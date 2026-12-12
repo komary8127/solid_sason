@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--red:#ff1a3c;--red-d:#a30f26;--bg:#08070a;--panel:#110d12;--line:#2a1a20;--txt:#f3e9ec;--mut:#9a8389;--green:#18e07a}
+:root{--red:#ff1a3c;--red-d:#a30f26;--bg:#08070a;--panel:#110d12;--line:#2a1a20;--txt:#f3e9ec;--mut:#9a8389;--green:#18e07a;--gold:#ffc400;--cyan:#00e5ff}
 *{box-sizing:border-box;margin:0}
 body{background:var(--bg);color:var(--txt);font-family:'Chakra Petch','Arial Narrow',Arial,sans-serif;min-height:100vh;
 background-image:linear-gradient(rgba(255,26,60,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,26,60,.05) 1px,transparent 1px),linear-gradient(rgba(255,26,60,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,26,60,.025) 1px,transparent 1px),radial-gradient(ellipse at 50% 0,#2a0a12 0,transparent 60%);
@@ -69,11 +69,13 @@ body.intro-hdr header{background:transparent;border-bottom-color:transparent;bac
 #snd svg{width:18px;height:18px}
 main{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:20px;padding:20px clamp(14px,3vw,36px) 40px;max-width:1400px;margin:auto}
 .bar{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;margin-bottom:14px}
-.seg{display:flex;border:1px solid var(--line);border-radius:3px;overflow:hidden;background:var(--panel)}
-.seg button{padding:10px 16px;font-weight:600;font-size:15px;color:var(--mut);border-right:1px solid var(--line);transition:.15s}
+.seg{display:flex;border:1px solid var(--line);border-radius:3px;overflow:hidden;background:var(--panel);flex-wrap:wrap}
+.seg button{padding:9px 12px;font-weight:600;font-size:13px;color:var(--mut);border-right:1px solid var(--line);transition:.15s}
 .seg button:last-child{border:0}
 .seg button:hover{color:var(--txt)}
 .seg button.on{background:var(--red);color:#fff;box-shadow:0 0 18px rgba(255,26,60,.55) inset}
+
+/* === АРЕНА === */
 #arena{position:relative;height:clamp(340px,56vh,560px);border:1px solid var(--red-d);border-radius:4px;overflow:hidden;cursor:crosshair;touch-action:none;user-select:none;
 background-color:var(--panel);background-image:linear-gradient(rgba(255,26,60,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(255,26,60,.12) 1px,transparent 1px),linear-gradient(rgba(255,26,60,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,26,60,.05) 1px,transparent 1px);
 background-size:64px 64px,64px 64px,16px 16px,16px 16px;box-shadow:0 0 40px rgba(255,26,60,.18),inset 0 0 90px rgba(0,0,0,.8);transition:background-color .12s}
@@ -83,6 +85,7 @@ background-size:64px 64px,64px 64px,16px 16px,16px 16px;box-shadow:0 0 40px rgba
 #arena.wait{background-color:#5a0714;background-image:none}
 #arena.go{background-color:#0a8a4a;background-image:none}
 #arena.fault{background-color:#2a0008;animation:shake .35s}
+#arena.aiming{cursor:none}
 @keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
 #ov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:20px;pointer-events:none;z-index:4}
 #ov h2{font-size:clamp(34px,7vw,72px);line-height:1;letter-spacing:.04em;text-shadow:0 0 24px rgba(255,26,60,.7)}
@@ -93,6 +96,33 @@ background-size:64px 64px,64px 64px,16px 16px,16px 16px;box-shadow:0 0 40px rgba
 @keyframes glow{50%{box-shadow:0 0 6px rgba(255,26,60,.4)}}
 .hud{position:absolute;top:14px;font-weight:700;font-size:20px;z-index:5;pointer-events:none;color:var(--red);text-shadow:0 0 10px rgba(255,26,60,.8)}
 #hudL{left:50px}#hudR{right:50px}
+
+/* Комбо */
+#combo{position:absolute;right:14px;bottom:14px;font-weight:700;font-size:28px;color:var(--gold);text-shadow:0 0 14px rgba(255,196,0,.9);z-index:7;pointer-events:none;opacity:0;transform:scale(.6);transition:opacity .15s,transform .15s;letter-spacing:.05em}
+#combo.on{opacity:1;transform:scale(1)}
+
+/* Прицел */
+#crosshair{position:absolute;left:0;top:0;width:0;height:0;z-index:9;pointer-events:none;display:none}
+#crosshair.visible{display:block}
+#crosshair .ch{position:absolute;background:currentColor;box-shadow:0 0 6px currentColor;transform:translate(-50%,-50%)}
+#crosshair.dot .ch-line{display:none}
+#crosshair.cross .ch-dot{display:none}
+#crosshair.both .ch-line,#crosshair.both .ch-dot{display:block}
+
+/* Панель настроек прицела */
+#chPanel{position:absolute;top:14px;right:14px;z-index:8;display:flex;flex-direction:column;gap:6px;background:rgba(8,7,10,.85);border:1px solid var(--line);border-radius:4px;padding:8px;font-size:11px;backdrop-filter:blur(4px)}
+#chPanel .row{display:flex;gap:4px;align-items:center}
+#chPanel .row>span{color:var(--mut);min-width:38px;font-size:10px;text-transform:uppercase;letter-spacing:.05em}
+#chPanel button.chbtn{padding:3px 6px;border:1px solid var(--line);border-radius:2px;font-size:10px;color:var(--mut);transition:.15s}
+#chPanel button.chbtn:hover{color:#fff;border-color:var(--red-d)}
+#chPanel button.chbtn.on{background:var(--red);color:#fff;border-color:var(--red)}
+#chPanel .swatch{width:16px;height:16px;border-radius:50%;border:1px solid var(--line);cursor:pointer;padding:0;transition:.15s}
+#chPanel .swatch.on{outline:2px solid #fff;transform:scale(1.1)}
+#chPanel .swatch[data-c="green"]{background:#18e07a}
+#chPanel .swatch[data-c="red"]{background:#ff1a3c}
+#chPanel .swatch[data-c="cyan"]{background:#00e5ff}
+#chPanel .swatch[data-c="gold"]{background:#ffc400}
+
 .target{position:absolute;border-radius:50%;z-index:2;cursor:crosshair;
 background:radial-gradient(circle,#fff 0 7%,var(--red) 8% 27%,#1a0a10 28% 40%,var(--red) 41% 60%,#1a0a10 61% 70%,transparent 71%);
 box-shadow:0 0 22px rgba(255,26,60,.9),0 0 60px rgba(255,26,60,.45);animation:pop .22s cubic-bezier(.2,1.6,.4,1) both}
@@ -101,11 +131,23 @@ box-shadow:0 0 22px rgba(255,26,60,.9),0 0 60px rgba(255,26,60,.45);animation:po
 @keyframes kill{to{transform:scale(1.7);opacity:0}}
 .dot{position:absolute;border-radius:50%;z-index:2;background:radial-gradient(circle,#fff 0 12%,var(--red) 14% 60%,rgba(255,26,60,.25) 62% 100%);box-shadow:0 0 30px var(--red),0 0 80px rgba(255,26,60,.6);transition:box-shadow .1s,filter .1s;animation:pop .4s both}
 .dot.on{filter:brightness(1.5);box-shadow:0 0 44px #fff,0 0 110px var(--red)}
+
+/* Силуэт для стрейфов */
+.enemy{position:absolute;z-index:2;width:44px;height:80px;cursor:crosshair;filter:drop-shadow(0 0 8px rgba(255,26,60,.7))}
+.enemy .head{position:absolute;left:50%;top:0;width:24px;height:24px;margin-left:-12px;border-radius:50%;background:radial-gradient(circle,#ff3355,#8a0a20);border:2px solid #fff3}
+.enemy .body{position:absolute;left:50%;top:24px;width:32px;height:54px;margin-left:-16px;background:linear-gradient(180deg,#ff1a3c,#5a0714);border:2px solid #fff3;border-radius:6px 6px 3px 3px}
+.enemy.hit .head{background:gold;box-shadow:0 0 20px gold,0 0 40px gold}
+.enemy .hp{position:absolute;left:50%;top:-8px;transform:translateX(-50%);width:36px;height:4px;background:#1a0a10;border:1px solid #fff3;border-radius:2px;overflow:hidden}
+.enemy .hp>b{display:block;height:100%;background:var(--green);transition:width .15s}
+.enemy .hp>b.low{background:var(--red)}
+
 .ripple{position:absolute;width:20px;height:20px;margin:-10px;border:2px solid var(--red);border-radius:50%;pointer-events:none;z-index:6;animation:wave .65s ease-out forwards}
 .ripple::after{content:"";position:absolute;inset:-2px;border:2px solid var(--red);border-radius:50%;animation:wave .65s .12s ease-out forwards;opacity:.6}
 .ripple.hit{border-color:#fff;box-shadow:0 0 18px var(--red),0 0 18px var(--red) inset}
+.ripple.hs{border-color:gold;box-shadow:0 0 20px gold,0 0 40px gold}
 .ripple.miss{border-color:#6b5a60;animation-duration:.4s}
 @keyframes wave{from{transform:scale(1);opacity:1}to{transform:scale(9);opacity:0}}
+
 aside{display:flex;flex-direction:column;gap:20px}
 .card{background:var(--panel);border:1px solid var(--line);border-top:2px solid var(--red);border-radius:3px;padding:16px}
 .card h3{font-size:16px;letter-spacing:.1em;margin-bottom:12px;color:var(--red)}
@@ -128,6 +170,11 @@ aside{display:flex;flex-direction:column;gap:20px}
 #board li:first-child .n{color:#ffd6dc}
 #board .t{font-weight:700}
 #board li.me .n,#board li.me .t{color:#fff;text-shadow:0 0 4px #fff,0 0 10px #fff,0 0 22px #fff,0 0 40px rgba(255,255,255,.7)}
+#shareBtn{width:100%;margin-top:10px;padding:10px 12px;border:1px solid var(--cyan);color:var(--cyan);border-radius:3px;font-weight:600;font-size:13px;letter-spacing:.05em;transition:.15s}
+#shareBtn:hover{background:rgba(0,229,255,.12);box-shadow:0 0 14px rgba(0,229,255,.4)}
+#shareToast{position:fixed;left:50%;bottom:32px;transform:translate(-50%,20px);background:var(--green);color:#08070a;font-weight:700;padding:12px 24px;border-radius:4px;box-shadow:0 0 24px rgba(24,224,122,.6);opacity:0;pointer-events:none;transition:.25s;z-index:200;font-size:15px}
+#shareToast.on{opacity:1;transform:translate(-50%,0)}
+
 dialog{background:var(--panel);color:var(--txt);border:1px solid var(--red);border-top-width:2px;border-radius:4px;padding:18px;width:min(420px,92vw);font-family:inherit;box-shadow:0 0 40px rgba(255,26,60,.35)}
 dialog::backdrop{background:rgba(0,0,0,.78)}
 dialog h3{color:var(--red);letter-spacing:.1em;margin-bottom:10px}
@@ -142,9 +189,10 @@ dialog textarea{font-size:13px;resize:none}
 #rCode{display:block;padding:10px;background:#0b080c;border:1px dashed var(--red);color:#fff;letter-spacing:.15em;text-align:center;margin:6px 0;font-size:18px;user-select:all}
 dialog #rMsg{color:var(--red)}
 
-/* ===== БЕЙДЖИ И ВЕРИФИКАЦИЯ ===== */
-.verif{width:16px;height:16px;flex-shrink:0;filter:drop-shadow(0 0 4px rgba(255,26,60,.9)) drop-shadow(0 0 8px rgba(255,26,60,.5));vertical-align:middle}
+/* ===== БЕЙДЖИ, ВЕРИФИКАЦИЯ, ФЛАГИ ===== */
+.verif{width:16px;height:16px;flex-shrink:0;filter:drop-shadow(0 0 4px rgba(255,26,60,.9)) drop-shadow(0 0 8px rgba(255,26,60,.5));vertical-align:middle;display:inline-flex;align-items:center;justify-content:center}
 .verif svg{width:100%;height:100%;display:block}
+#me svg:not(.role-legend svg), #board svg:not(.role-legend svg){width:16px;height:16px;display:inline-block;vertical-align:middle;flex-shrink:0}
 .badge{font-size:9px;font-weight:700;letter-spacing:.08em;padding:2px 6px;border-radius:2px;line-height:1.1;text-transform:uppercase;white-space:nowrap;border:1px solid;display:inline-flex;align-items:center;gap:3px}
 .badge.role-admin{color:#ff1a3c;border-color:#ff1a3c;background:rgba(255,26,60,.12);box-shadow:0 0 10px rgba(255,26,60,.55),inset 0 0 6px rgba(255,26,60,.25)}
 .badge.role-developer{color:#c084fc;border-color:#a855f7;background:rgba(168,85,247,.15);box-shadow:0 0 10px rgba(168,85,247,.55),inset 0 0 6px rgba(168,85,247,.25)}
@@ -153,8 +201,22 @@ dialog #rMsg{color:var(--red)}
 .badge.role-fake{color:#9ca3af;border-color:#6b7280;background:rgba(107,114,128,.15);text-decoration:line-through;position:relative;cursor:help}
 .badge.role-fake::after{content:"!";color:#ef4444;text-decoration:none;font-weight:900;margin-left:2px;display:inline-block}
 .badge.role-custom{color:#ff8a9e;border-color:var(--red-d);background:rgba(163,15,38,.18);box-shadow:0 0 8px rgba(163,15,38,.4),inset 0 0 6px rgba(163,15,38,.2)}
-/* НОВЫЙ БЕЙДЖ: FACEITOFF */
 .badge.role-faceitoff{color:#38bdf8;border-color:#0ea5e9;background:rgba(14,165,233,.15);box-shadow:0 0 12px rgba(56,189,248,.65),inset 0 0 6px rgba(14,165,233,.3);text-shadow:0 0 4px rgba(56,189,248,.6)}
+.badge.role-youtube{color:#ff4d4d;border-color:#ff0000;background:rgba(255,0,0,.15);box-shadow:0 0 12px rgba(255,77,77,.65),inset 0 0 6px rgba(255,0,0,.3)}
+.badge.role-twitch{color:#c084fc;border-color:#9146ff;background:rgba(145,70,255,.18);box-shadow:0 0 12px rgba(145,70,255,.7),inset 0 0 6px rgba(145,70,255,.35);text-shadow:0 0 4px rgba(192,132,252,.7)}
+.badge.role-tiktok{color:#25f4ee;border-color:#fe2c55;background:rgba(254,44,85,.12);box-shadow:0 0 12px rgba(37,244,238,.6),inset 0 0 6px rgba(254,44,85,.3)}
+.badge.role-instagram{color:#f472b6;border-color:#e1306c;background:linear-gradient(135deg,rgba(225,48,108,.2),rgba(252,176,69,.15));box-shadow:0 0 12px rgba(225,48,108,.6),inset 0 0 6px rgba(252,176,69,.25)}
+.badge.role-telegram{color:#2aabee;border-color:#229ed9;background:rgba(42,171,238,.15);box-shadow:0 0 12px rgba(42,171,238,.65),inset 0 0 6px rgba(34,158,217,.3)}
+.badge.role-vk{color:#7ca9e8;border-color:#4c75a3;background:rgba(76,117,163,.18);box-shadow:0 0 12px rgba(124,169,232,.55),inset 0 0 6px rgba(76,117,163,.35)}
+.badge.role-discord{color:#b9bbff;border-color:#5865f2;background:rgba(88,101,242,.15);box-shadow:0 0 12px rgba(88,101,242,.65),inset 0 0 6px rgba(88,101,242,.3)}
+.badge.role-x{color:#e5e7eb;border-color:#4b5563;background:rgba(75,85,99,.2);box-shadow:0 0 10px rgba(229,231,235,.4),inset 0 0 6px rgba(75,85,99,.3)}
+.badge.role-legend{color:#fbbf24;border-color:#f59e0b;background:linear-gradient(135deg,rgba(251,191,36,.2),rgba(245,158,11,.1));box-shadow:0 0 14px rgba(251,191,36,.7),inset 0 0 6px rgba(245,158,11,.35);text-shadow:0 0 6px rgba(251,191,36,.8)}
+.badge.role-troll{color:#a3e635;border-color:#65a30d;background:rgba(101,163,13,.15);box-shadow:0 0 10px rgba(163,230,53,.5),inset 0 0 6px rgba(101,163,13,.3);font-style:italic}
+.flag{font-size:14px;line-height:1;margin-right:2px;filter:drop-shadow(0 0 3px rgba(255,255,255,.2))}
+
+@media(max-width:960px){main{grid-template-columns:1fr}}
+@media(max-width:560px){.seg button{padding:8px 9px;font-size:12px}#snd span{display:none}#chPanel{font-size:10px}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important}}
 </style>
 </head>
 <body class="intro intro-hdr">
@@ -241,6 +303,7 @@ dialog #rMsg{color:var(--red)}
         <button data-m="flick">Аим-Флики</button>
         <button data-m="grid">Сетка</button>
         <button data-m="track">Разминка глаз</button>
+        <button data-m="strafe">Стрейфы</button>
       </div>
       <div class="seg" id="diffs">
         <button data-d="easy">Легко</button>
@@ -250,6 +313,22 @@ dialog #rMsg{color:var(--red)}
     </div>
     <div id="arena">
       <div class="hud" id="hudL"></div><div class="hud" id="hudR"></div>
+      <div id="combo"></div>
+      <div id="chPanel">
+        <div class="row"><span>Тип</span>
+          <button class="chbtn on" data-t="standard">Крест</button>
+          <button class="chbtn" data-t="dot">Точка</button>
+          <button class="chbtn" data-t="both">+точка</button>
+          <button class="chbtn" data-t="off">Выкл</button>
+        </div>
+        <div class="row"><span>Цвет</span>
+          <button class="swatch on" data-c="green" title="Зелёный"></button>
+          <button class="swatch" data-c="red" title="Красный"></button>
+          <button class="swatch" data-c="cyan" title="Голубой"></button>
+          <button class="swatch" data-c="gold" title="Жёлтый"></button>
+        </div>
+      </div>
+      <div id="crosshair"></div>
       <div id="ov"></div>
     </div>
   </section>
@@ -264,6 +343,7 @@ dialog #rMsg{color:var(--red)}
         <div class="stat"><span>Точность</span><strong id="sAcc">—</strong> <em>%</em></div>
       </div>
       <ul id="feed"></ul>
+      <button id="shareBtn" class="wbtn ghost">СКОПИРОВАТЬ ОТЧЁТ</button>
     </div>
 
     <div class="card">
@@ -274,6 +354,8 @@ dialog #rMsg{color:var(--red)}
     </div>
   </aside>
 </main>
+
+<div id="shareToast">Скопировано!</div>
 
 <dialog id="reg">
   <h3 id="regT">РЕГИСТРАЦИЯ</h3>
@@ -289,7 +371,7 @@ dialog #rMsg{color:var(--red)}
   <div id="regProf" hidden>
     <div id="rCodeBox" hidden><p>Код доступа. Сохрани его: он показывается только сейчас и нужен для входа на другом устройстве.</p><code id="rCode"></code></div>
     <p>Чтобы попасть в общий топ, отправь заявку в Telegram-бот <b>@krebevapp</b> по форме:</p>
-    <textarea id="rForm" readonly rows="6"></textarea>
+    <textarea id="rForm" readonly rows="8"></textarea>
     <button class="wbtn" id="rTg">ОТКРЫТЬ TELEGRAM</button>
     <button class="wbtn ghost" id="rCopy">КОПИРОВАТЬ ЗАЯВКУ</button>
   </div>
@@ -299,10 +381,11 @@ dialog #rMsg{color:var(--red)}
 
 <script>
 const $ = s => document.querySelector(s);
-const arena = $('#arena'), ov = $('#ov'), hudL = $('#hudL'), hudR = $('#hudR');
+const arena = $('#arena'), ov = $('#ov'), hudL = $('#hudL'), hudR = $('#hudR'), combo = $('#combo');
 const DIFF = { easy:{size:86,speed:130}, pro:{size:58,speed:240}, esport:{size:36,speed:380} };
 let mode = 'reaction', diff = 'pro', cur = null;
 
+/* ---------- ЗВУК ---------- */
 let ctx = null, sound = false;
 function tone(f, d = .1, type = 'sine', vol = .15, slide = 0, delay = 0){
   if(!sound) return;
@@ -322,7 +405,8 @@ const sfx = {
   miss:  () => tone(160, .09, 'square', .06),
   go:    () => tone(880, .15, 'sine', .2),
   fault: () => { tone(200, .4, 'sawtooth', .2, -140); tone(110, .4, 'square', .1, -50, .05); },
-  done:  () => [600, 800, 1000, 1300].forEach((f, i) => tone(f, .12, 'triangle', .15, 0, i * .09))
+  done:  () => [600, 800, 1000, 1300].forEach((f, i) => tone(f, .12, 'triangle', .15, 0, i * .09)),
+  headshot: () => { tone(2200, .08, 'sine', .18, 400); tone(3200, .12, 'triangle', .12, 0, .04); }
 };
 $('#snd').onclick = e => {
   sound = !sound;
@@ -333,13 +417,20 @@ $('#snd').onclick = e => {
   sfx.click();
 };
 
-const S = { times:[], best:null, hit:0, miss:0, feed:[] };
+/* ---------- СТАТИСТИКА / КОМБО ---------- */
+const S = { times:[], best:null, hit:0, miss:0, feed:[], streak:0, maxStreak:0, hs:0, shots:0 };
 function record(ms, tag){
   S.times.push(ms); S.hit++;
   if(S.best === null || ms < S.best) S.best = ms;
   S.feed.unshift({ v: ms + ' мс', tag }); renderStats(); bestHook(ms);
+  S.streak++; S.maxStreak = Math.max(S.maxStreak, S.streak);
+  combo.textContent = 'x' + S.streak; combo.classList.toggle('on', S.streak >= 2);
+  if(S.streak >= 2) sfx.click();
 }
-function miss(tag){ S.miss++; S.feed.unshift({ v:'Промах', tag, bad:true }); renderStats(); }
+function miss(tag){
+  S.miss++; S.feed.unshift({ v:'Промах', tag, bad:true }); renderStats();
+  S.streak = 0; combo.classList.remove('on');
+}
 function renderStats(){
   const t = S.times, last5 = t.slice(-5), n = S.hit + S.miss;
   $('#sLast').textContent = t.length ? t[t.length-1] : '—';
@@ -349,6 +440,7 @@ function renderStats(){
   $('#feed').innerHTML = S.feed.slice(0, 12).map(f => `<li class="${f.bad?'bad':''}"><span>${f.v}</span><small>${f.tag}</small></li>`).join('');
 }
 
+/* ---------- ВСПОМОГАТЕЛЬНОЕ ---------- */
 const D = () => DIFF[diff];
 function pos(e){ const r = arena.getBoundingClientRect(); return { x:e.clientX - r.left, y:e.clientY - r.top }; }
 function ripple(x, y, cls = ''){
@@ -376,13 +468,44 @@ function makeTarget(onHit, avoid = []){
   });
   arena.appendChild(el); return el;
 }
-function clearArena(){ arena.querySelectorAll('.target,.dot').forEach(n => n.remove()); }
+function clearArena(){ arena.querySelectorAll('.target,.dot,.enemy').forEach(n => n.remove()); }
 
+/* ---------- ПРИЦЕЛ ---------- */
+let chType = 'standard', chColor = '#18e07a';
+const chEl = $('#crosshair');
+function buildCrosshair(){
+  const c = chColor;
+  chEl.style.color = c;
+  chEl.className = 'visible ' + (chType === 'dot' ? 'dot' : chType === 'both' ? 'both' : chType === 'off' ? '' : 'cross');
+  if(chType === 'off'){ chEl.className = ''; return; }
+  chEl.innerHTML =
+    `<span class="ch ch-line" style="left:0;top:-10px;width:2px;height:8px;background:${c}"></span>` +
+    `<span class="ch ch-line" style="left:0;top:10px;width:2px;height:8px;background:${c}"></span>` +
+    `<span class="ch ch-line" style="left:-10px;top:0;width:8px;height:2px;background:${c}"></span>` +
+    `<span class="ch ch-line" style="left:10px;top:0;width:8px;height:2px;background:${c}"></span>` +
+    `<span class="ch ch-dot" style="width:4px;height:4px;border-radius:50%;background:${c}"></span>`;
+}
+$('#chPanel').onclick = e => {
+  const b = e.target.closest('button'); if(!b) return;
+  if(b.classList.contains('chbtn')){ chType = b.dataset.t; document.querySelectorAll('#chPanel .chbtn').forEach(x => x.classList.toggle('on', x === b)); }
+  if(b.classList.contains('swatch')){ chColor = {green:'#18e07a',red:'#ff1a3c',cyan:'#00e5ff',gold:'#ffc400'}[b.dataset.c]; document.querySelectorAll('#chPanel .swatch').forEach(x => x.classList.toggle('on', x === b)); }
+  buildCrosshair(); sfx.click();
+};
+buildCrosshair();
+arena.addEventListener('pointermove', e => {
+  const p = pos(e);
+  chEl.style.transform = `translate(${p.x}px,${p.y}px)`;
+  if(mode !== 'strafe') arena.classList.add('aiming'); else arena.classList.remove('aiming');
+});
+arena.addEventListener('pointerleave', () => arena.classList.remove('aiming'));
+
+/* ---------- РЕЖИМЫ ---------- */
 const MODES = {
   reaction:{ title:'РЕАКЦИЯ', desc:'Экран загорится красным. Жми по арене (или пробел), как только он станет зелёным. Раньше — фальстарт.', start:reactionMode },
   flick:{ title:'АИМ-ФЛИКИ', desc:'10 одиночных мишеней. Уничтожай каждую как можно быстрее.', start:flickMode },
   grid:{ title:'СЕТКА', desc:'На арене всегда 3 мишени. Убей 15 подряд — убитая тут же заменяется новой.', start:gridMode },
-  track:{ title:'РАЗМИНКА ГЛАЗ', desc:'Держи курсор на светящейся точке 30 секунд. Она двигается непредсказуемо.', start:trackMode }
+  track:{ title:'РАЗМИНКА ГЛАЗ', desc:'Держи курсор на светящейся точке 30 секунд. Она двигается непредсказуемо.', start:trackMode },
+  strafe:{ title:'СТРЕЙФЫ', desc:'Цели ходят влево-вправо и резко меняют направление. В голову — хедшот (1 клик). В тело — 3 HP.', start:strafeMode }
 };
 
 function reactionMode(){
@@ -407,11 +530,11 @@ function reactionMode(){
 }
 
 function flickMode(){
-  const TOTAL = 10; let n = 0, sum = 0, el = null;
+  const TOTAL = 10; let n = 0, sum = 0;
   const next = () => {
     if(n >= TOTAL) return finish();
     hudL.textContent = `${n + 1}/${TOTAL}`;
-    el = makeTarget(t => { const ms = Math.round(performance.now() - t._t); sum += ms; n++; record(ms, 'Флик'); setTimeout(next, 120); });
+    makeTarget(t => { const ms = Math.round(performance.now() - t._t); sum += ms; n++; record(ms, 'Флик'); setTimeout(next, 120); });
   };
   const finish = () => endScreen('СЕРИЯ ЗАВЕРШЕНА', `Среднее время: ${Math.round(sum / TOTAL)} мс`);
   ov.innerHTML = ''; next();
@@ -466,20 +589,98 @@ function trackMode(){
   return { stop(){ cancelAnimationFrame(raf); arena.removeEventListener('pointermove', move); }, down(){} };
 }
 
+/* ---------- СТРЕЙФЫ ---------- */
+function strafeMode(){
+  const TOTAL = 10, W = arena.clientWidth, H = arena.clientHeight;
+  let kills = 0, sum = 0, hs = 0, raf, last = performance.now();
+  let enemy = null, x = 0, y = 0, dir = 1, speed = D().speed, hp = 3, tSpawn = 0, pause = 0;
+  ov.innerHTML = ''; hudL.textContent = `0/${TOTAL}`;
+
+  function spawn(){
+    if(kills >= TOTAL) return finish();
+    const ew = 44, eh = 80;
+    x = 60 + Math.random() * (W - 120 - ew);
+    y = 80 + Math.random() * (H - 140 - eh);
+    dir = Math.random() < .5 ? -1 : 1;
+    speed = (D().speed * .55) * (.8 + Math.random() * .6);
+    hp = 3;
+    tSpawn = performance.now();
+    const el = document.createElement('div');
+    el.className = 'enemy';
+    el.style.left = (x) + 'px'; el.style.top = (y) + 'px';
+    el.innerHTML = '<div class="hp"><b style="width:100%"></b></div><div class="head"></div><div class="body"></div>';
+    const head = el.querySelector('.head'), body = el.querySelector('.body');
+    head.addEventListener('pointerdown', e => { e.stopPropagation(); hitHead(); });
+    body.addEventListener('pointerdown', e => { e.stopPropagation(); hitBody(); });
+    arena.appendChild(el); enemy = el;
+    function hitHead(){
+      hs++; kills++;
+      enemy.classList.add('hit'); sfx.headshot();
+      S.hs++; S.shots++;
+      const ms = Math.round(performance.now() - tSpawn); sum += ms;
+      record(ms, 'HS');
+      const r = enemy.getBoundingClientRect(), ar = arena.getBoundingClientRect();
+      ripple(r.left - ar.left + 22, r.top - ar.top + 12, 'hs');
+      enemy.remove(); enemy = null; pause = 120;
+      hudL.textContent = `${kills}/${TOTAL}`;
+    }
+    function hitBody(){
+      S.shots++;
+      hp--;
+      const bar = enemy.querySelector('.hp > b');
+      bar.style.width = (hp / 3 * 100) + '%'; bar.classList.toggle('low', hp <= 1);
+      sfx.hit();
+      const r = enemy.getBoundingClientRect(), ar = arena.getBoundingClientRect();
+      ripple(r.left - ar.left + 22, r.top - ar.top + 50, 'hit');
+      if(hp <= 0){ kills++; const ms = Math.round(performance.now() - tSpawn); sum += ms; record(ms, 'Тело'); enemy.remove(); enemy = null; pause = 120; hudL.textContent = `${kills}/${TOTAL}`; }
+    }
+  }
+
+  function finish(){
+    if(raf) cancelAnimationFrame(raf);
+    if(enemy) enemy.remove();
+    const avg = kills ? Math.round(sum / kills) : 0;
+    const hsPct = Math.round(hs / Math.max(1, kills) * 100);
+    endScreen('СЕРИЯ ЗАВЕРШЕНА', `Среднее: ${avg} мс · HS: ${hsPct}%`);
+  }
+
+  spawn();
+  function loop(now){
+    const dt = Math.min(.05, (now - last) / 1000); last = now;
+    if(enemy && !pause){
+      x += dir * speed * dt;
+      if(x < 20){ x = 20; dir = 1; }
+      if(x > W - 64){ x = W - 64; dir = -1; }
+      if(Math.random() < 0.015) dir *= -1;
+      enemy.style.left = x + 'px';
+    }
+    if(pause > 0){ pause -= dt * 1000; if(pause <= 0 && kills < TOTAL) spawn(); }
+    raf = requestAnimationFrame(loop);
+  }
+  raf = requestAnimationFrame(loop);
+  return {
+    stop(){ cancelAnimationFrame(raf); if(enemy) enemy.remove(); },
+    down(){ /* промах мимо */ if(enemy){ miss('Стрейфы'); } }
+  };
+}
+
+/* ---------- УПРАВЛЕНИЕ ---------- */
 function endScreen(h, p){
-  clearArena(); sfx.done(); hudL.textContent = hudR.textContent = '';
+  clearArena(); sfx.done(); hudL.textContent = hudR.textContent = ''; combo.classList.remove('on');
   showOv(h, p, 'ЕЩЁ РАЗ', start);
 }
 function start(){
   if(cur) cur.stop(); clearArena(); arena.className = ''; hudL.textContent = hudR.textContent = '';
+  S.streak = 0; combo.classList.remove('on');
   cur = MODES[mode].start();
 }
 function reset(){
   if(cur) cur.stop(); cur = null; clearArena(); arena.className = ''; hudL.textContent = hudR.textContent = '';
+  combo.classList.remove('on');
   showOv(MODES[mode].title, MODES[mode].desc, 'СТАРТ', start);
 }
 arena.addEventListener('pointerdown', e => {
-  if(e.target.closest('button')) return;
+  if(e.target.closest('button') || e.target.closest('#chPanel') || e.target.closest('.enemy')) return;
   const p = pos(e);
   if(mode !== 'reaction') ripple(p.x, p.y, 'miss'); else ripple(p.x, p.y);
   if(cur) cur.down(e, p);
@@ -499,7 +700,26 @@ $('#diffs').onclick = e => {
 };
 renderStats(); reset();
 
-/* ---------- ИГРОКИ И РЕГИСТРАЦИЯ ---------- */
+/* ---------- SHARE ---------- */
+$('#shareBtn').onclick = () => {
+  const a = acc(); const avg = S.times.length ? Math.round(S.times.slice(-5).reduce((x,y)=>x+y,0)/Math.min(5,S.times.length)) : 0;
+  const hsPct = S.shots ? Math.round(S.hs / S.shots * 100) : 0;
+  const txt =
+`KREBEV AIM — мой результат
+Ник: ${a ? a.nick : 'гость'}
+Режим: ${MODES[mode].title}
+Сложность: ${diff.toUpperCase()}
+Среднее: ${avg} мс
+Лучшее: ${S.best ?? '—'} мс
+Точность: ${S.hit + S.miss ? Math.round(S.hit / (S.hit + S.miss) * 100) : 0}%
+HS: ${hsPct}%
+Макс. комбо: x${S.maxStreak}
+${'https://krebevaim.aiplay.ru'}`;
+  navigator.clipboard && navigator.clipboard.writeText(txt);
+  const t = $('#shareToast'); t.classList.add('on'); setTimeout(() => t.classList.remove('on'), 1600);
+};
+
+/* ---------- ИГРОКИ ---------- */
 const TG_BOT = 'krebevapp';
 const INLINE_PLAYERS = [];
 const TOP_N = 10;
@@ -511,7 +731,6 @@ const esc = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>'
 const sha = async t => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)))].map(b => b.toString(16).padStart(2, '0')).join('');
 const findReg = n => REG.find(p => String(p.name).toLowerCase() === String(n).toLowerCase());
 const hex = n => [...crypto.getRandomValues(new Uint8Array(n))].map(b => b.toString(16).padStart(2, '0')).join('');
-
 function bestHook(ms){ if(acc() && (!myBest() || ms < myBest())){ localStorage.setItem(LB, ms); renderBoard(); } }
 
 function claimText(nick){
@@ -519,11 +738,15 @@ function claimText(nick){
   return [
     '1. ' + nick,
     '2. ' + (best ? best + ' мс' : '(укажи свой результат, мс)'),
-    '3. (ссылка на фрапс, желательно YouTube)'
+    '3. (ссылка на фрапс, желательно YouTube)',
+    '',
+    '--- необязательно ---',
+    'Страна (ISO: RU/US/KZ/UA/BY): ',
+    'YouTube/Twitch/TikTok (ссылка): ',
+    'Роль (PRO/VIP/YOUTUBE/TWITCH/TIKTOK/INSTAGRAM/TELEGRAM/VK/DISCORD/X/LEGEND/TROLL): '
   ].join('\n');
 }
 
-/* --- Значки и бейджи --- */
 const VERIF_SVG = '<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L4 6v6c0 5 3.5 9 8 10 4.5-1 8-5 8-10V6l-8-4z" fill="#ff1a3c" fill-opacity=".18" stroke="#ff1a3c" stroke-width="1.6"/><path d="M8 12.5l2.6 2.6L16 9.5" stroke="#ff1a3c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
 function roleClass(role){
@@ -534,18 +757,44 @@ function roleClass(role){
   if(r === 'PRO') return 'role-pro';
   if(r === 'FAKE') return 'role-fake';
   if(r === 'FACEITOFF' || r === 'КИБЕРСПОРТСМЕН') return 'role-faceitoff';
+  if(r === 'YOUTUBE' || r === 'YT') return 'role-youtube';
+  if(r === 'TWITCH' || r === 'STREAMER') return 'role-twitch';
+  if(r === 'TIKTOK' || r === 'TT') return 'role-tiktok';
+  if(r === 'INSTAGRAM' || r === 'IG') return 'role-instagram';
+  if(r === 'TELEGRAM' || r === 'TG') return 'role-telegram';
+  if(r === 'VK') return 'role-vk';
+  if(r === 'DISCORD' || r === 'DS') return 'role-discord';
+  if(r === 'X' || r === 'TWITTER') return 'role-x';
+  if(r === 'LEGEND') return 'role-legend';
+  if(r === 'TROLL') return 'role-troll';
   return 'role-custom';
 }
 function roleTitle(role){
   const r = String(role || '').toUpperCase();
   if(r === 'FAKE') return 'title="Неподтверждённый/фейк аккаунт"';
   if(r === 'FACEITOFF' || r === 'КИБЕРСПОРТСМЕН') return 'title="Подтверждённый киберспортсмен"';
+  if(r === 'YOUTUBE' || r === 'YT') return 'title="YouTube-канал"';
+  if(r === 'TWITCH' || r === 'STREAMER') return 'title="Twitch-стример"';
+  if(r === 'TIKTOK' || r === 'TT') return 'title="TikTok"';
+  if(r === 'INSTAGRAM' || r === 'IG') return 'title="Instagram"';
+  if(r === 'TELEGRAM' || r === 'TG') return 'title="Telegram"';
+  if(r === 'VK') return 'title="VK"';
+  if(r === 'DISCORD' || r === 'DS') return 'title="Discord"';
+  if(r === 'X' || r === 'TWITTER') return 'title="X (Twitter)"';
+  if(r === 'LEGEND') return 'title="Легенда KREBEV AIM"';
+  if(r === 'TROLL') return 'title="Шутник"';
   return '';
 }
 
-/* Собирает HTML ника с бейджем и галочкой */
-function nickHTML(name, v, role){
-  let out = esc(name);
+function flagEmoji(iso){
+  const code = String(iso || '').toUpperCase().trim();
+  if(!/^[A-Z]{2}$/.test(code)) return '';
+  return code.replace(/./g, c => String.fromCodePoint(127397 + c.charCodeAt(0)));
+}
+function nickHTML(name, v, role, country){
+  let out = '';
+  if(country){ const f = flagEmoji(country); if(f) out += `<span class="flag" title="${esc(country)}">${f}</span>`; }
+  out += esc(name);
   if(v) out += ` <span class="verif" title="Подтверждённый аккаунт">${VERIF_SVG}</span>`;
   if(role) out += ` <span class="badge ${roleClass(role)}" ${roleTitle(role)}>${esc(String(role).toUpperCase())}</span>`;
   return out;
@@ -553,7 +802,7 @@ function nickHTML(name, v, role){
 
 function renderBoard(){
   const a = acc(), best = myBest();
-  let rows = REG.map(p => ({ n:p.name, ms:p.ms ?? null, me:false, v:!!p.v, role:p.role || '' }));
+  let rows = REG.map(p => ({ n:p.name, ms:p.ms ?? null, me:false, v:!!p.v, role:p.role || '', country:p.country || '' }));
   const e = a && findReg(a.nick), mineOk = a && (!e || e.h === a.h);
   if(mineOk){
     const r = rows.find(x => x.n.toLowerCase() === a.nick.toLowerCase());
@@ -561,18 +810,16 @@ function renderBoard(){
   }
   rows.sort((x, y) => (x.ms ?? 1e12) - (y.ms ?? 1e12));
   rows = rows.slice(0, TOP_N);
-  while(rows.length < TOP_N) rows.push({ n:'-', ms:null, me:false, v:false, role:'' });
+  while(rows.length < TOP_N) rows.push({ n:'-', ms:null, me:false, v:false, role:'', country:'' });
   rg('board').innerHTML = rows.map(r => {
     const isDash = r.n === '-';
-    const nick = isDash ? '-' : nickHTML(r.n, r.v, r.role);
+    const nick = isDash ? '-' : nickHTML(r.n, r.v, r.role, r.country);
     return `<li class="${r.me ? 'me' : ''}"><span class="n">${nick}</span><span class="t">${r.ms == null ? '- ms' : r.ms + ' ms'}</span></li>`;
   }).join('');
-
-  // Профиль
   if(a){
     const e2 = findReg(a.nick);
     const st = !e2 ? 'заявка ещё не одобрена (напиши @krebevapp)' : e2.h === a.h ? 'подтверждён' : 'этот ник занят другим игроком';
-    const nickEl = e2 ? nickHTML(e2.name, !!e2.v, e2.role || '') : esc(a.nick);
+    const nickEl = e2 ? nickHTML(e2.name, !!e2.v, e2.role || '', e2.country || '') : esc(a.nick);
     rg('me').innerHTML = `Игрок: <b>${nickEl}</b> · лучший: ${best ? best + ' ms' : '- ms'}<br>Статус: ${st}`;
   } else {
     rg('me').innerHTML = 'Войди или зарегистрируйся, чтобы твой ник попал в топ.';
@@ -597,12 +844,12 @@ rg('rGo').onclick = async () => {
   try{
     newCode = hex(8); const h = await sha(newCode);
     localStorage.setItem(LS, JSON.stringify({ nick, h })); view(); renderBoard();
-  }catch(e){ say('Регистрация работает только по https (на GitHub Pages всё ок).'); }
+  }catch(e){ say('Регистрация работает только по https.'); }
 };
 rg('lGo').onclick = async () => {
   try{
     const nick = rg('lNick').value.trim(), h = await sha(rg('lCode').value.trim()), e = findReg(nick);
-    if(!e || e.h !== h) return say('Неверный ник или код, либо аккаунт ещё не одобрен в players.json.');
+    if(!e || e.h !== h) return say('Неверный ник или код, либо аккаунт ещё не одобрен.');
     localStorage.setItem(LS, JSON.stringify({ nick:e.name, h }));
     if(e.ms && (!myBest() || e.ms < myBest())) localStorage.setItem(LB, e.ms);
     view(); renderBoard();
@@ -627,7 +874,7 @@ renderBoard();
   const intro = g('intro'), wrap = g('wrap'), rec = g('rec'), gunG = g('gunG'), handG = g('handG'), mfl = g('mflash'),
         bullet = g('bullet'), bTop = g('bTop'), bBot = g('bBot'), title = g('iTitle'), iK = g('iK'), iA = g('iA'), flash = g('flash');
   const iX = g('lX').cloneNode(true); iX.id = 'iX'; title.insertBefore(iX, iA);
-  let skipped = false, started = false, done = false;
+  let skipped = false, done = false;
   const wait = ms => new Promise(r => setTimeout(r, ms));
   const step = async ms => { await wait(ms); if(skipped) throw 0; };
   function finish(){ if(done) return; done = true; intro.remove(); title.remove(); flash.remove(); body.classList.remove('intro', 'intro-hdr'); }
@@ -668,13 +915,11 @@ renderBoard();
 
   async function run(){
     try{
-      started = true;
       await step(1000);
       sfx.cock();
       const shift = (cx - G/2 + G*487/520) - (cx - D);
       wrap.animate([{transform:'translateX(0)'}, {transform:`translateX(${-shift}px)`}], {duration:800, easing:'cubic-bezier(.65,0,.25,1)', fill:'forwards'});
       await step(950);
-
       sfx.shot();
       mfl.animate([{opacity:1, transform:'scale(.4)'}, {opacity:1, transform:'scale(1.1)', offset:.3}, {opacity:0, transform:'scale(1.3)'}], {duration:140});
       pulse(flash, '#fff', .35, 140); shake(intro, 8, 300);
@@ -683,7 +928,6 @@ renderBoard();
       bullet.style.cssText = `width:${bw}px;height:${bh}px;left:${cx - D}px;top:${cy - bh/2}px`;
       bullet.animate([{opacity:1, transform:'translateX(0)'}, {opacity:1, transform:`translateX(${D - bw/2}px)`}], {duration:230, easing:'cubic-bezier(.5,0,1,.6)', fill:'forwards'});
       await step(230);
-
       sfx.crack();
       bullet.classList.add('cut');
       bTop.animate([{transform:'none', opacity:1}, {transform:`translate(${bw*.3}px,${-bh*2.6}px) rotate(-32deg)`, opacity:0}], {duration:560, easing:'ease-out', fill:'forwards'});
@@ -691,12 +935,10 @@ renderBoard();
       ring(); sparks(); pulse(flash, '#ff1a3c', .4, 300);
       iX.animate([{opacity:0, transform:'scale(.1) rotate(-120deg)'}, {opacity:1, transform:'scale(1.25) rotate(0)', offset:.55}, {opacity:1, transform:'none'}], {duration:800, easing:'cubic-bezier(.2,.9,.3,1)', fill:'forwards'});
       await step(1300);
-
       sfx.clank();
       handG.animate([{transform:'none', opacity:1}, {transform:'translate(-30px,60px)', opacity:0}], {duration:600, delay:120, easing:'ease-in', fill:'forwards'});
       gunG.animate([{transform:'none'}, {transform:`translate(-40px,${innerHeight*1.2}px) rotate(-70deg)`}], {duration:1000, easing:'cubic-bezier(.55,0,.9,.55)', fill:'forwards'});
       await step(520);
-
       sfx.bass();
       pulse(flash, '#ff1a3c', .55, 500); shake(intro, 14, 500); ring(26, 900);
       iK.animate([{opacity:0, transform:'translateX(-60vw)', filter:'blur(16px)'}, {opacity:1, transform:'translateX(0)', filter:'blur(0)'}], {duration:560, easing:'cubic-bezier(.1,.9,.15,1)', fill:'forwards'});
@@ -704,7 +946,6 @@ renderBoard();
       title.animate([{transform:'scale(1.12)'}, {transform:'scale(1)'}], {duration:520, easing:'cubic-bezier(.2,1.4,.4,1)'});
       [iK, iA].forEach(el => el.animate([{textShadow:'0 0 .2em #fff,0 0 1em #ff1a3c,0 0 2em #ff1a3c'}, {textShadow:'0 0 .5em rgba(255,26,60,.55)'}], {duration:900, easing:'ease-out'}));
       await step(1300);
-
       body.classList.remove('intro-hdr');
       [[iK, g('lK')], [iX, g('lX')], [iA, g('lA')]].forEach(([a, b], i) => {
         const F = a.getBoundingClientRect(), L = b.getBoundingClientRect(), s = L.width / F.width;
